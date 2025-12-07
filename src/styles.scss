@@ -1,0 +1,21 @@
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+@property --first-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #005cbb;
+}
+
+@property --body-bg-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #005dbb1a;
+}

@@ -1,0 +1,30 @@
+<mat-sidenav-container>
+  <mat-sidenav
+    #navigator
+    [(opened)]="closeAnimation"
+    [attr.role]="'navigation'"
+    [autoFocus]="'false'"
+    [disableClose]="true"
+    [mode]="'over'"
+    [position]="'end'"
+    fixedInViewport
+  >
+    <sidenav
+      [closeAnimation]="closeAnimation"
+      [navigator]="navigator"
+      [routes]="routes()"
+      [title]="title()"
+    ></sidenav>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <menu-bar
+      [navigator]="navigator"
+      [routes]="routes()"
+      [title]="title()"
+    ></menu-bar>
+    <div [@routeAnimations]="getRouteAnimationData()" class="container">
+      <router-outlet></router-outlet>
+    </div>
+    <footer [businessInformation]="businessInformation()"></footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

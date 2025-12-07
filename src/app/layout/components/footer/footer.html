@@ -1,0 +1,29 @@
+<div class="footer">
+  <div class="social-media">
+    <div class="social-sites">
+      @for (socialSite of socialSites; track $index) {
+        <a [href]="socialSite.url" target="_blank">
+          <img
+            [alt]="socialSite.name"
+            [ngSrc]="socialSite.image"
+            height="25"
+            priority
+            width="25"
+          />
+        </a>
+      }
+    </div>
+  </div>
+  <div class="business-information">
+    <div class="address-schedule">
+      <h3>Business Information</h3>
+      <span>{{ businessInformation()?.address }}</span>
+      <span>{{ businessInformation()?.schedule }}</span>
+    </div>
+    <div class="telephone-email">
+      <h3>Contact Information</h3>
+      <span>{{ businessInformation()?.telephone }}</span>
+      <span>{{ businessInformation()?.email }}</span>
+    </div>
+  </div>
+</div>

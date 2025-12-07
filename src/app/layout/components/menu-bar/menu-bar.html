@@ -1,0 +1,22 @@
+<mat-toolbar>
+  <mat-toolbar-row [@shrink]="isMenuSmall ? 'small' : 'large'" class="menu-bar">
+    <a class="brand-name" routerLink="/Home">{{ title() }}</a>
+    @if (isMobile) {
+      <button (click)="navigator().open()" mat-icon-button>
+        <mat-icon style="color: white;">menu</mat-icon>
+      </button>
+    } @else {
+      <div class="menu-list">
+        @for (route of routes(); track $index) {
+          <a
+            ariaCurrentWhenActive="page"
+            class="menu-link"
+            routerLink="/{{route}}"
+            routerLinkActive="active-route"
+          >{{ route }}</a
+          >
+        }
+      </div>
+    }
+  </mat-toolbar-row>
+</mat-toolbar>

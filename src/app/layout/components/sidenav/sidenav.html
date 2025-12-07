@@ -1,0 +1,29 @@
+<div class="sidenav">
+  <div class="sidenav-header">
+    <p>Menu</p>
+    <button (click)="navigator().close()" mat-icon-button>
+      <mat-icon [class]="closeAnimation() ? 'close-button' : ''"
+      >close
+      </mat-icon
+      >
+    </button>
+  </div>
+  <mat-nav-list class="sidenav-body">
+    <div class="buttons-list">
+      @for (route of routes(); track $index) {
+        <button
+          ariaCurrentWhenActive="page"
+          mat-button
+          routerLink="/{{route}}"
+          routerLinkActive="active-route"
+        >
+          {{ route }}
+        </button>
+
+      }
+    </div>
+  </mat-nav-list>
+  <div class="sidenav-footer">
+    <span>{{ currentYear }} &COPY; {{ title() }}</span>
+  </div>
+</div>

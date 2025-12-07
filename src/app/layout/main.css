@@ -1,0 +1,30 @@
+.mat-drawer-container {
+  overflow-y: auto;
+}
+
+.mat-drawer-content {
+  position: relative;
+}
+
+.mat-drawer {
+  width: 200px;
+}
+
+.container {
+  width: min(100% - 15px, 840px);
+  margin-inline: auto;
+  min-height: 90vh;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    width: 70%;
+  }
+}
